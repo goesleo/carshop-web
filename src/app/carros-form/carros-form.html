@@ -1,0 +1,46 @@
+<div class="container" style="padding: 20px; max-width: 600px; margin: 0 auto;">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ id ? 'Editar Carro' : 'Novo Carro' }}</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+      
+        <mat-form-field appearance="fill">
+          <mat-label>Marca</mat-label>
+          <input matInput formControlName="marca" placeholder="Ex: Ford">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Modelo</mat-label>
+          <input matInput formControlName="modelo" placeholder="Ex: POLO, UNO">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Placa</mat-label>
+          <input matInput formControlName="placa" placeholder="ABC-1234">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Cor</mat-label>
+          <input matInput formControlName="cor" placeholder="Prata">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Ano</mat-label>
+          <input matInput type="number" formControlName="ano" placeholder="2020">
+        </mat-form-field>
+        
+       
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-button routerLink="/carros">Cancelar</button>
+      <button mat-raised-button color="primary" (click)="salvar()" [disabled]="form.invalid">
+        Salvar
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
